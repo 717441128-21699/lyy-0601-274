@@ -1,0 +1,117 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  position: relative;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.iconWrapper {
+  position: absolute;
+  top: $spacing-lg;
+  right: $spacing-lg;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.15;
+}
+
+.icon {
+  font-size: 36rpx;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+.valueRow {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.value {
+  font-size: 48rpx;
+  font-weight: $font-weight-bold;
+  line-height: 1.1;
+}
+
+.suffix {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rpx;
+  padding: 4rpx 10rpx;
+  border-radius: $radius-xs;
+}
+
+.trendUp {
+  background-color: $color-success-bg;
+  .trendIcon, .trendValue { color: $color-success; }
+}
+
+.trendDown {
+  background-color: $color-error-bg;
+  .trendIcon, .trendValue { color: $color-error; }
+}
+
+.trendIcon {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+}
+
+.trendValue {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+}
+
+.colorPrimary {
+  .value { color: $color-primary; }
+  .iconWrapper { background-color: $color-primary; }
+}
+
+.colorSecondary {
+  .value { color: $color-secondary; }
+  .iconWrapper { background-color: $color-secondary; }
+}
+
+.colorSuccess {
+  .value { color: $color-success; }
+  .iconWrapper { background-color: $color-success; }
+}
+
+.colorWarning {
+  .value { color: $color-warning; }
+  .iconWrapper { background-color: $color-warning; }
+}
+
+.colorError {
+  .value { color: $color-error; }
+  .iconWrapper { background-color: $color-error; }
+}

@@ -1,0 +1,260 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.contractInfo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $spacing-sm;
+  flex: 1;
+  min-width: 0;
+}
+
+.contractNo {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.dealAmount {
+  text-align: right;
+  flex-shrink: 0;
+  margin-left: $spacing-md;
+}
+
+.amountLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.amountValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.partiesSection {
+  display: flex;
+  flex-direction: row;
+  padding: $spacing-md;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.partyItem {
+  flex: 1;
+  min-width: 0;
+}
+
+.partyHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.partyIcon {
+  font-size: 22rpx;
+}
+
+.partyLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.partyName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.partyPhone {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.partyDivider {
+  width: 1rpx;
+  background-color: $color-divider;
+  margin: 0 $spacing-md;
+}
+
+.confirmBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 12rpx;
+  background-color: $color-warning-bg;
+  border-radius: $radius-xs;
+  margin-top: 4rpx;
+}
+
+.confirmed {
+  background-color: $color-success-bg;
+  .confirmText {
+    color: $color-success;
+  }
+}
+
+.confirmText {
+  font-size: $font-size-xs;
+  color: $color-warning;
+  font-weight: $font-weight-medium;
+}
+
+.houseSection {
+  padding: $spacing-md;
+  background: linear-gradient(135deg, $color-primary-bg 0%, rgba(255, 243, 235, 0.5) 100%);
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.houseHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4rpx;
+  margin-bottom: 8rpx;
+}
+
+.houseIcon {
+  font-size: 22rpx;
+}
+
+.houseLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.houseName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.houseAddress {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+.leaseSection {
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.leaseItem {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-md 8rpx;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+}
+
+.leaseLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.leaseValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.leaseUnit {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-normal;
+}
+
+.serviceFee {
+  color: $color-primary;
+}
+
+.footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md 0;
+  border-top: 1rpx solid $color-divider;
+  border-bottom: 1rpx solid $color-divider;
+  margin-bottom: $spacing-md;
+}
+
+.dateRange {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4rpx;
+}
+
+.dateLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.dateValue {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.paymentMethod {
+  flex-shrink: 0;
+  margin-left: $spacing-md;
+}
+
+.agentRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.agentLabel {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.createdAt {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}

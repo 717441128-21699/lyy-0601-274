@@ -1,0 +1,321 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-lg;
+  padding-bottom: $spacing-md;
+}
+
+.dateSection {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.dateBadge {
+  padding: 8rpx 20rpx;
+  background-color: $color-bg-hover;
+  border-radius: $radius-sm;
+}
+
+.dateHighlight {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  .dateText {
+    color: $color-text-white;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.dateText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.timeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.timeText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.routeText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.content {
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+.customerRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: $spacing-md;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+  background-color: $color-bg-hover;
+}
+
+.customerInfo {
+  flex: 1;
+  margin-left: $spacing-md;
+  min-width: 0;
+}
+
+.customerName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.meetingPoint {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.meetingIcon {
+  font-size: 22rpx;
+}
+
+.meetingText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+.arrivedBadge {
+  flex-shrink: 0;
+  padding: 6rpx 16rpx;
+  background-color: $color-success-bg;
+  border-radius: $radius-xs;
+  margin-left: $spacing-md;
+}
+
+.arrivedText {
+  font-size: $font-size-xs;
+  color: $color-success;
+  font-weight: $font-weight-medium;
+}
+
+.housesSection {
+  margin-bottom: $spacing-md;
+}
+
+.housesHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6rpx;
+  margin-bottom: $spacing-sm;
+}
+
+.housesIcon {
+  font-size: 24rpx;
+}
+
+.housesLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.housesList {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.houseItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 12rpx $spacing-md;
+  background-color: $color-bg-page;
+  border-radius: $radius-sm;
+}
+
+.houseIndex {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: $radius-xs;
+  background-color: $color-secondary-bg;
+  color: $color-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.houseName {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  @include text-ellipsis;
+  flex: 1;
+}
+
+.notesSection {
+  padding: $spacing-md;
+  background-color: $color-warning-bg;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.notesLabel {
+  font-size: $font-size-sm;
+  color: $color-warning;
+  font-weight: $font-weight-medium;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.notesText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.cancelSection {
+  padding: $spacing-md;
+  background-color: $color-error-bg;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.cancelLabel {
+  font-size: $font-size-sm;
+  color: $color-error;
+  font-weight: $font-weight-medium;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.cancelNote {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.photosSection {
+  margin-bottom: $spacing-md;
+}
+
+.photosLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+.photosGrid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.photo {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: $radius-sm;
+  background-color: $color-bg-hover;
+}
+
+.photoMore {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: $radius-sm;
+  background-color: $color-bg-hover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photoMoreText {
+  font-size: $font-size-lg;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-semibold;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  padding-top: 0;
+}
+
+.actionBtn {
+  flex: 1;
+  height: $button-height-md;
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+.actionPrimary {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+}
+
+.actionBtnText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.actionSecondary {
+  background-color: $color-bg-page;
+  border: 2rpx solid $color-border;
+}
+
+.actionBtnTextSecondary {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}

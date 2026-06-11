@@ -1,0 +1,75 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-xs;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.tagSm {
+  padding: 4rpx 12rpx;
+  height: 36rpx;
+}
+
+.tagMd {
+  padding: 6rpx 16rpx;
+  height: 44rpx;
+}
+
+.tagText {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.tagDefault {
+  background-color: $color-bg-hover;
+  .tagText { color: $color-text-secondary; }
+}
+
+.tagHot {
+  background-color: $color-tag-hot-bg;
+  .tagText { color: $color-error; }
+}
+
+.tagNew {
+  background-color: $color-tag-new-bg;
+  .tagText { color: $color-success; }
+}
+
+.tagRecommend {
+  background-color: $color-tag-recommend-bg;
+  .tagText { color: $color-secondary; }
+}
+
+.tagNear {
+  background-color: $color-primary-bg;
+  .tagText { color: $color-primary; }
+}
+
+.tagSuccess {
+  background-color: $color-success-bg;
+  .tagText { color: $color-success; }
+}
+
+.tagWarning {
+  background-color: $color-warning-bg;
+  .tagText { color: $color-warning; }
+}
+
+.tagError {
+  background-color: $color-error-bg;
+  .tagText { color: $color-error; }
+}
+
+.tagInfo {
+  background-color: $color-secondary-bg;
+  .tagText { color: $color-secondary; }
+}
+
+.tagPrimary {
+  background-color: $color-primary-bg;
+  .tagText { color: $color-primary; }
+}

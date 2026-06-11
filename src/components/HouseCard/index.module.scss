@@ -1,0 +1,202 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  display: flex;
+  flex-direction: row;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 260rpx;
+  height: 200rpx;
+  border-radius: $radius-md;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.tagRow {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-xs;
+}
+
+.keyBadge {
+  position: absolute;
+  bottom: 12rpx;
+  right: 12rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4rpx;
+  padding: 6rpx 12rpx;
+  background-color: rgba(134, 144, 156, 0.9);
+  border-radius: $radius-xs;
+  backdrop-filter: blur(4rpx);
+}
+
+.keyAvailable {
+  background-color: rgba(0, 180, 42, 0.9);
+}
+
+.keyDeposit {
+  background-color: rgba(255, 125, 0, 0.9);
+}
+
+.keyIcon {
+  font-size: 20rpx;
+}
+
+.keyText {
+  font-size: $font-size-xs;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.content {
+  flex: 1;
+  margin-left: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.titleRow {
+  margin-bottom: 8rpx;
+}
+
+.title {
+  @include text-ellipsis;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+}
+
+.metaRow {
+  margin-bottom: 12rpx;
+}
+
+.metaText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-tight;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.campusInfo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.campusTag {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  padding: 4rpx 10rpx;
+  border-radius: $radius-xs;
+  font-weight: $font-weight-medium;
+}
+
+.distanceText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.floorText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.facilitiesRow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.facilityTag {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  background-color: $color-bg-hover;
+  padding: 4rpx 10rpx;
+  border-radius: $radius-xs;
+}
+
+.facilityMore {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  padding: 4rpx 10rpx;
+}
+
+.bottomRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.priceWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.priceSymbol {
+  font-size: $font-size-md;
+  color: $color-price;
+  font-weight: $font-weight-semibold;
+}
+
+.priceValue {
+  font-size: $font-size-xxl;
+  color: $color-price;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+}
+
+.priceUnit {
+  font-size: $font-size-xs;
+  color: $color-price;
+  margin-left: 4rpx;
+}
+
+.originalPrice {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  text-decoration: line-through;
+  margin-left: $spacing-sm;
+}
+
+.checkInWrapper {
+  flex-shrink: 0;
+}
