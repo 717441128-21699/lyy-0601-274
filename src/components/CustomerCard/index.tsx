@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, Image } from '@tarojs/components';
+import React, { useState } from 'react';
+import { View, Text, Image, Button } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
@@ -11,12 +11,14 @@ import { formatDate, isWithinDays, getRelativeDateLabel } from '@/utils';
 interface CustomerCardProps {
   customer: Customer;
   onClick?: (customer: Customer) => void;
+  onAddFollowUp?: (customer: Customer) => void;
   className?: string;
 }
 
-const CustomerCard: React.FC<CustomerCardProps> = ({ customer, onClick, className }) => {
+const CustomerCard: React.FC<CustomerCardProps> = ({ customer, onClick, onAddFollowUp, className }) => {
   const statusInfo = statusLabels[customer.status];
   const isUrgent = customer.status === 'pending' && isWithinDays(customer.nextContactAt, 2);
+  const [expanded, setExpanded] = useState(false);
 
   const handleClick = () => {
     if (onClick) {
@@ -25,6 +27,20 @@ const CustomerCard: React.FC<CustomerCardProps> = ({ customer, onClick, classNam
       Taro.navigateTo({ url: `/pages/customerDetail/index?id=${customer.id}` });
     }
   };
+
+  const handleToggleExpand = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setExpanded(v => !v);
+  };
+
+  const handleAddFollowUp = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onAddFollowUp?.(customer);
+  };
+
+  const sortedFollowUps = [...customer.followUps].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
 
   return (
     <View className={classnames(styles.card, className)} onClick={handleClick}>
@@ -95,6 +111,46 @@ const CustomerCard: React.FC<CustomerCardProps> = ({ customer, onClick, classNam
         </View>
         <Text className={styles.sourceText}>{customer.source}</Text>
       </View>
+
+      <View className={styles.expandSection}>
+        <View className={styles.expandHeader} onClick={handleToggleExpand}>
+          <Text className={styles.expandTitle}>📋 跟进记录 ({customer.followUps.length})</Text>
+          <View className={styles.expandAction}>
+            <Text>{expanded ? '收起' : '展开'}</Text>
+            <Text className={classnames(styles.expandArrow, expanded && styles.expandArrowOpen)}>▼</Text>
+          </View>
+        </View>
+        {expanded && sortedFollowUps.length > 0 && (
+          <View className={styles.followUpsTimeline}>
+            {sortedFollowUps.slice(0, 5).map(fu => (
+              <View key={fu.id} className={styles.followUpItem}>
+                <Text className={styles.followUpDate}>{formatDate(fu.date)}</Text>
+                <Text className={styles.followUpContent}>{fu.content}</Text>
+                {fu.evaluation && (
+                  <Text className={styles.followUpEvaluation}>💡 {fu.evaluation}</Text>
+                )}
+              </View>
+            ))}
+            {sortedFollowUps.length > 5 && (
+              <Text className={styles.followUpDate} style={{ marginTop: '8rpx' }}>
+                还有 {sortedFollowUps.length - 5} 条记录，点击查看详情
+              </Text>
+            )}
+          </View>
+        )}
+        {expanded && sortedFollowUps.length === 0 && (
+          <Text className={styles.followUpDate}>暂无跟进记录，点击下方按钮新增</Text>
+        )}
+      </View>
+
+      {onAddFollowUp && (
+        <View className={styles.cardActions}>
+          <Button className={styles.addActionBtn} onClick={handleAddFollowUp}>
+            <Text>+</Text>
+            <Text className={styles.addActionText}>新增跟进记录</Text>
+          </Button>
+        </View>
+      )}
     </View>
   );
 };

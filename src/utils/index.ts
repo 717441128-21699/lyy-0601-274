@@ -41,7 +41,7 @@ export const formatDateTime = (dateTimeStr: string): string => {
 
 export const isToday = (dateStr: string): boolean => {
   const today = new Date().toISOString().split('T')[0];
-  return dateStr === today;
+  return dateStr <= today;
 };
 
 export const isTomorrow = (dateStr: string): boolean => {
@@ -53,6 +53,59 @@ export const isTomorrow = (dateStr: string): boolean => {
 export const isPast = (dateStr: string): boolean => {
   const today = new Date().toISOString().split('T')[0];
   return dateStr < today;
+};
+
+export const isThisWeek = (dateStr: string): boolean => {
+  const target = new Date(dateStr);
+  const now = new Date();
+  const dayOfWeek = now.getDay() === 0 ? 7 : now.getDay();
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - dayOfWeek + 1);
+  weekStart.setHours(0, 0, 0, 0);
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate() + 6);
+  weekEnd.setHours(23, 59, 59, 999);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const effectiveStart = target < today ? today : weekStart;
+  return target >= effectiveStart && target <= weekEnd;
+};
+
+export const isThisMonth = (dateStr: string): boolean => {
+  const target = new Date(dateStr);
+  const now = new Date();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
+  const effectiveStart = target < today ? today : monthStart;
+  return target >= effectiveStart && target <= monthEnd;
+};
+
+export const isInMonth = (dateStr: string, yearMonth: string): boolean => {
+  const target = new Date(dateStr);
+  const [year, month] = yearMonth.split('-').map(Number);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const monthStart = new Date(year, month - 1, 1);
+  const monthEnd = new Date(year, month, 0, 23, 59, 59, 999);
+  const effectiveStart = target < today ? today : monthStart;
+  return target >= effectiveStart && target <= monthEnd;
+};
+
+export const getNextMonths = (count: number): { value: string; label: string }[] => {
+  const result: { value: string; label: string }[] = [];
+  const now = new Date();
+  for (let i = 0; i < count; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const y = d.getFullYear();
+    const m = d.getMonth() + 1;
+    result.push({
+      value: `${y}-${String(m).padStart(2, '0')}`,
+      label: `${m}月${i === 0 ? '(本月)' : i === 1 ? '(下月)' : ''}`
+    });
+  }
+  return result;
 };
 
 export const isWithinDays = (dateStr: string, days: number): boolean => {

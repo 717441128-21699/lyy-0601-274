@@ -6,6 +6,7 @@ import HouseCard from '@/components/HouseCard';
 import FilterBar, { type FilterState } from '@/components/FilterBar';
 import type { House } from '@/types';
 import { mockHouses } from '@/data/houses';
+import { isToday, isThisWeek, isThisMonth, isInMonth } from '@/utils';
 
 const HousesPage: React.FC = () => {
   const [houses, setHouses] = useState<House[]>([]);
@@ -14,7 +15,8 @@ const HousesPage: React.FC = () => {
     priceRange: null,
     houseType: null,
     maxDistance: null,
-    orientation: null
+    orientation: null,
+    checkIn: null
   });
   const [isLoading, setIsLoading] = useState(false);
 
@@ -44,6 +46,17 @@ const HousesPage: React.FC = () => {
       if (filters.houseType && house.houseType !== filters.houseType) return false;
       if (filters.maxDistance && house.distance > filters.maxDistance) return false;
       if (filters.orientation && house.orientation !== filters.orientation) return false;
+      if (filters.checkIn) {
+        if (filters.checkIn.type === 'quick') {
+          switch (filters.checkIn.value) {
+            case 'today': if (!isToday(house.checkInDate)) return false; break;
+            case 'week': if (!isThisWeek(house.checkInDate)) return false; break;
+            case 'month': if (!isThisMonth(house.checkInDate)) return false; break;
+          }
+        } else if (filters.checkIn.type === 'month') {
+          if (!isInMonth(house.checkInDate, filters.checkIn.value)) return false;
+        }
+      }
       return true;
     });
   }, [houses, filters]);

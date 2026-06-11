@@ -229,3 +229,276 @@
   font-size: $font-size-sm;
   color: $color-text-tertiary;
 }
+
+.mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal {
+  width: 100%;
+  max-height: 92vh;
+  background-color: $color-bg-card;
+  border-radius: $radius-xl $radius-xl 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp $transition-normal ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-lg;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.modalTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.modalClose {
+  @include button-reset;
+  width: 56rpx;
+  height: 56rpx;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalCloseText {
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+}
+
+.modalContent {
+  padding: $spacing-lg;
+  padding-bottom: calc(#{$spacing-xl} + 180rpx);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.formSection {
+  margin-bottom: $spacing-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.formSectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-sm;
+}
+
+.formLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.formInput {
+  @include input-reset;
+  height: 72rpx;
+  padding: 0 $spacing-md;
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+  border: 2rpx solid $color-divider;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+
+  &:focus {
+    border-color: $color-primary;
+  }
+}
+
+.formTextarea {
+  @include input-reset;
+  min-height: 160rpx;
+  padding: $spacing-md;
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+  border: 2rpx solid $color-divider;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: 1.6;
+
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+
+  &:focus {
+    border-color: $color-primary;
+  }
+}
+
+.formRowInline {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-sm;
+}
+
+.switchRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 88rpx;
+  height: 52rpx;
+  padding: 4rpx;
+  border-radius: $radius-round;
+  background-color: $color-border;
+  transition: all $transition-fast;
+  position: relative;
+}
+
+.switchOn {
+  background-color: $color-primary;
+}
+
+.switchThumb {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: $radius-round;
+  background-color: $color-text-white;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  transition: all $transition-fast;
+  position: absolute;
+  left: 4rpx;
+}
+
+.switchOn .switchThumb {
+  left: calc(100% - 44rpx - 4rpx);
+}
+
+.selectRow {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.selectOptions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.selectOption {
+  @include button-reset;
+  height: 68rpx;
+  padding: 0 $spacing-lg;
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+  border: 2rpx solid $color-divider;
+}
+
+.selectOptionActive {
+  background-color: rgba(114, 46, 209, 0.1);
+  border-color: #722ED1;
+}
+
+.selectOptionText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.selectOptionActive .selectOptionText {
+  color: #722ED1;
+  font-weight: $font-weight-semibold;
+}
+
+.modalFooter {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-md $spacing-lg;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  background-color: $color-bg-card;
+  border-top: 1rpx solid $color-divider;
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-md;
+}
+
+.cancelBtn {
+  @include button-reset;
+  flex: 1;
+  height: 88rpx;
+  border-radius: $radius-button;
+  background-color: $color-bg-hover;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.cancelBtnText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+}
+
+.confirmBtn {
+  @include button-reset;
+  flex: 2;
+  height: 88rpx;
+  border-radius: $radius-button;
+  background: linear-gradient(135deg, #722ED1 0%, #9254DE 100%);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+}
+
+.confirmBtnDisabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.confirmBtnText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}

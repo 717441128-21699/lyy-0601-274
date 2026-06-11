@@ -128,3 +128,28 @@ export const distanceOptions = [
   { label: '2公里内', value: 2000 },
   { label: '3公里内', value: 3000 }
 ];
+
+import { getNextMonths } from '@/utils';
+
+export type CheckInOption =
+  | { type: 'quick'; value: 'today' | 'week' | 'month'; label: string }
+  | { type: 'month'; value: string; label: string };
+
+export const checkInQuickOptions: Extract<CheckInOption, { type: 'quick' }>[] = [
+  { type: 'quick', value: 'today', label: '🟢 今天可住' },
+  { type: 'quick', value: 'week', label: '📅 本周可住' },
+  { type: 'quick', value: 'month', label: '📆 本月可住' }
+];
+
+export const checkInMonthOptions = (): Extract<CheckInOption, { type: 'month' }>[] => {
+  return getNextMonths(6).map(m => ({
+    type: 'month' as const,
+    value: m.value,
+    label: m.label
+  }));
+};
+
+export type CheckInFilter =
+  | { type: 'quick'; value: 'today' | 'week' | 'month' }
+  | { type: 'month'; value: string }
+  | null;
